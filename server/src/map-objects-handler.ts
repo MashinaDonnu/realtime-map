@@ -33,7 +33,7 @@ export class MapObjectsHandler implements WsHandler {
         this.wsAgent.sendMessage('data', chunk);
       }
 
-    }, 500);
+    }, 20);
   }
 
   destroy(): void {

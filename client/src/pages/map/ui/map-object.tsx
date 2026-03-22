@@ -4,7 +4,7 @@ import {Marker, Popup} from "react-leaflet";
 import {Icon} from "leaflet";
 
 export interface MapObjectProps {
-    mapObject: MapObjectModel
+    object: MapObjectModel
 }
 
 const planeIcon = new Icon({
@@ -15,10 +15,12 @@ const planeIcon = new Icon({
 })
 
 
-export const MapObject: React.FC = () => (
-    <Marker position={[51.505, -0.09]} icon={planeIcon}>
-        <Popup>
-            Popup content
-        </Popup>
-    </Marker>
-)
+export const MapObject: React.FC<MapObjectProps> = ({object}: MapObjectProps) => {
+    return (
+        <Marker position={[object.coords.lat, object.coords.lng]} icon={planeIcon}>
+            <Popup>
+                Popup content
+            </Popup>
+        </Marker>
+    )
+}
