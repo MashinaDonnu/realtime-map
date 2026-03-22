@@ -15,6 +15,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "socket.io": "^4.8.1"
@@ -23,9 +24,9 @@
     "@eslint/js": "^9.39.4",
     "@types/express": "^5.0.6",
     "@types/node": "^25.5.0",
-    "nodemon": "^3.1.14",
     "eslint": "^9.39.4",
     "globals": "^17.4.0",
+    "nodemon": "^3.1.14",
     "ts-node": "^10.9.2",
     "tsc-alias": "^1.8.16",
     "tsconfig-paths": "^4.2.0",

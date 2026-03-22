@@ -1,7 +1,7 @@
-import { Box, Button, FormControl, FormHelperText, Input, InputLabel } from '@mui/material';
+import { Alert, Box, Button, FormControl, FormHelperText, Input, InputLabel } from '@mui/material';
 import { observer } from 'mobx-react-lite';
 import { useStore } from '@/app/providers/store';
-import {useState} from "react";
+import {type ChangeEvent, type KeyboardEvent, useState} from 'react';
 
 export const AuthForm = observer(() => {
   const [authKey, setAuthKey] = useState<string>('');
@@ -10,13 +10,18 @@ export const AuthForm = observer(() => {
       sessionStore
   } = useStore();
 
-  const auth = async () => {
-      try {
-          if (authKey) {
-              sessionStore.auth(authKey);
-          }
-      } catch (e) {
+  const auth = () => {
+      sessionStore.login(authKey.trim());
+  };
 
+  const onChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+      sessionStore.clearError();
+      setAuthKey(e.target.value);
+  }
+
+  const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Enter') {
+          auth();
       }
   }
 
@@ -35,19 +40,30 @@ export const AuthForm = observer(() => {
         borderRadius: '4px',
       }}
     >
-      <FormControl sx={{ width: '100%' }}>
+      {sessionStore.error && (
+        <Alert severity="error" sx={{ width: '100%' }}>
+          {sessionStore.error}
+        </Alert>
+      )}
+      <FormControl sx={{ width: '100%' }} error={Boolean(sessionStore.error)}>
         <InputLabel htmlFor="token">Access Token</InputLabel>
         <Input
           id="token"
           aria-describedby="helper-text"
-          onChange={(e) => setAuthKey(e.target.value)}
+          value={authKey}
+          onChange={onChange}
+          onKeyDown={onKeyDown}
         />
         <FormHelperText id="helper-text">
             Provide an access token to login the system
         </FormHelperText>
       </FormControl>
-      <Button sx={{ alignSelf: 'end' }} onClick={auth}>
-        Submit
+      <Button
+        sx={{ alignSelf: 'end' }}
+        onClick={auth}
+        disabled={!authKey.trim() || sessionStore.isLoading}
+      >
+        {sessionStore.isLoading ? 'Loading...' : 'Submit'}
       </Button>
     </Box>
   );

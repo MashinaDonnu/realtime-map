@@ -4,14 +4,16 @@ import http from 'http';
 import { WsServer } from '@/ws-server';
 import { MapObjectsHandler } from '@/map-objects-handler';
 import authRoutes from "@/routes/auth-routes";
+import cors from 'cors';
 
 dotenv.config();
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 
+app.use(cors());
 app.use(express.json());
-app.use('/', authRoutes)
+app.use('/', authRoutes);
 
 const server = http.createServer(app);
 
