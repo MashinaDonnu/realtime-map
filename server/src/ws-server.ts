@@ -1,26 +1,31 @@
 import { Server } from 'node:http'
 import EventEmitter from 'node:events'
 
-import WebSocket from 'ws'
+import { Server as SocketIoServer, Socket } from 'socket.io'
 
 import { WsHandler, WsHandlerConstructor } from '@/common/types/ws-handler.type'
 
 export class WsServer {
   eventEmitter = new EventEmitter()
-  protected websocketServer: WebSocket.Server
+  protected websocketServer: SocketIoServer
   protected connectionHandlers: WeakMap<WsServerAgent, WsHandler[]> = new WeakMap()
 
   constructor(
     protected readonly server: Server,
     protected readonly handlerConstructors: WsHandlerConstructor[]
   ) {
-    this.websocketServer = new WebSocket.Server({ server: this.server })
+    this.websocketServer = new SocketIoServer(this.server, {
+      cors: {
+        origin: process.env.SOCKET_IO_CORS_ORIGIN || '*'
+      }
+    })
 
     this.init()
   }
 
   init(): void {
     this.websocketServer.on('connection', (ws) => {
+      console.log('Client connected', ws.id);
       const agent = new WsServerAgent(ws, this)
       this.runHandlers(agent)
     })
@@ -55,11 +60,11 @@ export class WsServerAgent {
   eventName = `EVENT-${Math.random().toString(16).slice(2)}`
 
   constructor(
-    public readonly connection: WebSocket,
+    public readonly connection: Socket,
     protected readonly wsServer: WsServer
   ) {
-    connection.on('close', () => {
-      console.log('Client disconnected')
+    connection.on('disconnect', (reason) => {
+      console.log('Client disconnected', reason)
       this.wsServer.eventEmitter.removeAllListeners(this.eventName)
       this.wsServer.destroyHandlers(this)
     })
@@ -74,35 +79,26 @@ export class WsServerAgent {
   }
 
   sendMessage(event: string, payload: unknown): void {
-    if (this.connection.readyState === WebSocket.OPEN) {
-      this.connection.send(JSON.stringify({ [event]: payload }))
-    }
+    this.connection.emit(event, payload)
   }
 
-  onMessage(cb: (payload: unknown) => void): void {
+  onMessage(cb: (message: { event: string; payload: unknown }) => void): void {
     this.wsServer.eventEmitter.on(this.eventName, cb)
   }
 
   protected initMessagesListener(): void {
-    this.connection.on('message', (rawMessage) => {
-      const textMessage = rawMessage.toString()
-      let payload: unknown
+    this.connection.onAny((event, ...args) => {
+      const payload = args.length <= 1 ? args[0] : args
 
-      try {
-        payload = JSON.parse(textMessage)
-      } catch (err) {
-        console.log('Message parse error', err)
-        payload = textMessage
-      }
+      this.wsServer.eventEmitter.emit(this.eventName, {
+        event,
+        payload
+      })
 
-      this.wsServer.eventEmitter.emit(this.eventName, payload)
-
-      if (this.connection.readyState === WebSocket.OPEN) {
-        this.connection.send(JSON.stringify({
-          event: 'received',
-          data: { echo: payload }
-        }))
-      }
+      this.connection.emit('received', {
+        event,
+        data: { echo: payload }
+      })
     })
   }
 }

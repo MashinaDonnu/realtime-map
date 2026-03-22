@@ -17,8 +17,8 @@ export class MapObjectsHandler implements WsHandler {
 
   run(agent: WsServerAgent): void {
     this.wsAgent = agent;
-    agent.connection.on('close', () => this.destroy());
-    agent.connection.on('error', (err) => this.destroy());
+    agent.connection.on('disconnect', () => this.destroy());
+    agent.connection.on('error', () => this.destroy());
 
     this.intervalId = setInterval(() => {
       if (this.mapObjects && this.chunkIndex >= this.mapObjects.length) {

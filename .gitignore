@@ -1,11 +1,11 @@
 # Workspace
 .idea/
-.DS_Store
 
-# Server
+/client/node_modules/
+/client/.idea
 /server/node_modules/
-/server/dist/
-/server/.env
+/server/dist
+/server/.idea
 
 # Logs
 *.log

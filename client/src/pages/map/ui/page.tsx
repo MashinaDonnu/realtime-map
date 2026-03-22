@@ -1,27 +1,20 @@
-import type { FC } from 'react'
+import { type FC, useEffect } from 'react'
 import { Box } from '@mui/material'
-import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
+import {useSocket} from "@/pages/map/hooks/use-socket.ts";
+import {MapView} from "@/pages/map/ui/map.tsx";
 
 export const MapPage: FC = () => {
+
+  const { currentMessage } = useSocket();
+
+  useEffect(() => {
+    console.log('currentMessage', currentMessage)
+  }, [currentMessage]);
+
   return (
     <Box sx={{ height: '100dvh', width: '100%' }}>
-      <MapContainer
-        center={[51.505, -0.09]}
-        zoom={13}
-        scrollWheelZoom={false}
-        style={{ height: '100%', width: '100%' }}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        <Marker position={[51.505, -0.09]}>
-          <Popup>
-              Popup content
-          </Popup>
-        </Marker>
-      </MapContainer>
+      <MapView />
     </Box>
   )
 }
