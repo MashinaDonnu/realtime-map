@@ -1,2 +1,2 @@
-export { StoreProvider } from './ui/store-provider'
-export { useStore } from './ui/store-context.ts'
+export { StoreProvider } from './store-provider.tsx'
+export { useStore } from './store-context.ts'

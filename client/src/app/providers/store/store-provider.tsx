@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react'
 import { useState } from 'react'
-import { createRootStore } from '../root-store.ts'
+import { createRootStore } from './root-store.ts'
 import { StoreContext } from './store-context.ts'
 
 export const StoreProvider = ({ children }: PropsWithChildren) => {
