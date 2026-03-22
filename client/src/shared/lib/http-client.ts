@@ -160,4 +160,4 @@ class HttpClient {
     }
 }
 
-export const apiClient =  new HttpClient(env('API_URL'));
+export default new HttpClient(env('API_URL'));

@@ -1,13 +1,24 @@
 import { Box, Button, FormControl, FormHelperText, Input, InputLabel } from '@mui/material';
 import { observer } from 'mobx-react-lite';
 import { useStore } from '@/app/providers/store';
+import {useState} from "react";
 
 export const AuthForm = observer(() => {
+  const [authKey, setAuthKey] = useState<string>('');
+
   const {
       sessionStore
   } = useStore();
 
-    console.log(sessionStore);
+  const auth = async () => {
+      try {
+          if (authKey) {
+              sessionStore.auth(authKey);
+          }
+      } catch (e) {
+
+      }
+  }
 
   return (
     <Box
@@ -29,12 +40,13 @@ export const AuthForm = observer(() => {
         <Input
           id="token"
           aria-describedby="helper-text"
+          onChange={(e) => setAuthKey(e.target.value)}
         />
         <FormHelperText id="helper-text">
             Provide an access token to login the system
         </FormHelperText>
       </FormControl>
-      <Button sx={{ alignSelf: 'end' }}>
+      <Button sx={{ alignSelf: 'end' }} onClick={auth}>
         Submit
       </Button>
     </Box>
