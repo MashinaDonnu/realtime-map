@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { MapObjectModel } from '@/entities/map-object/model'
+import type { MapObjectModel } from '@/entities/map-object/model';
 import {Marker, Popup} from "react-leaflet";
 import {Icon} from "leaflet";
 
@@ -12,7 +12,7 @@ const planeIcon = new Icon({
     iconSize: [40, 40],
     iconAnchor: [20, 20],
     popupAnchor: [0, -20],
-})
+});
 
 
 export const MapObject: React.FC<MapObjectProps> = ({object}: MapObjectProps) => {
@@ -22,5 +22,5 @@ export const MapObject: React.FC<MapObjectProps> = ({object}: MapObjectProps) =>
                 Popup content
             </Popup>
         </Marker>
-    )
-}
+    );
+};

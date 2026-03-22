@@ -1,5 +1,5 @@
-import { WsHandler } from '@/common/types/ws-handler.type'
-import { WsServerAgent } from '@/ws-server'
+import { WsHandler } from '@/common/types/ws-handler.type';
+import { WsServerAgent } from '@/ws-server';
 import * as fs from "node:fs";
 import * as path from "node:path";
 import {MapObject} from "@/common/types/map-object.type";

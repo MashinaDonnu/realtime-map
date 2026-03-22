@@ -1,7 +1,7 @@
-import { Navigate, createBrowserRouter } from 'react-router-dom'
-import { AuthPage } from '../../pages/auth'
-import { MapPage } from '../../pages/map'
-import { RoutePaths } from './route-paths.ts'
+import { Navigate, createBrowserRouter } from 'react-router-dom';
+import { AuthPage } from '../../pages/auth';
+import { MapPage } from '../../pages/map';
+import { RoutePaths } from './route-paths.ts';
 
 export const router = createBrowserRouter([
   {
@@ -16,4 +16,4 @@ export const router = createBrowserRouter([
     path: '*',
     element: <Navigate to={RoutePaths.AUTH} replace />,
   },
-])
+]);

@@ -1,5 +1,5 @@
-import type { FC } from 'react'
-import { Box } from '@mui/material'
+import type { FC } from 'react';
+import { Box } from '@mui/material';
 import {AuthForm} from "@/pages/auth/ui/auth-form.tsx";
 
 export const AuthPage: FC = () => {
@@ -13,5 +13,5 @@ export const AuthPage: FC = () => {
     >
       <AuthForm />
     </Box>
-  )
-}
+  );
+};

@@ -1,4 +1,4 @@
-import { WsServerAgent } from '@/ws-server'
+import { WsServerAgent } from '@/ws-server';
 
 export interface WsHandler {
   run(agent: WsServerAgent): void

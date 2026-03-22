@@ -12,7 +12,7 @@ export class MapObjectsStore {
             inactiveObjectsMap: observable,
             uniqueObjects: computed,
             updateObjects: action,
-        })
+        });
     }
 
     get uniqueObjects(): MapObjectStored[] {
@@ -26,7 +26,7 @@ export class MapObjectsStore {
                 object,
                 lastUpdated
             });
-        })
+        });
     }
 }
 

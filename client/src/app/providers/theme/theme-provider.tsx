@@ -1,6 +1,6 @@
-import type { PropsWithChildren } from 'react'
-import { CssBaseline, ThemeProvider } from '@mui/material'
-import { appTheme } from '@/shared/ui/theme/theme.ts'
+import type { PropsWithChildren } from 'react';
+import { CssBaseline, ThemeProvider } from '@mui/material';
+import { appTheme } from '@/shared/ui/theme/theme.ts';
 
 export const AppThemeProvider = ({ children }: PropsWithChildren) => {
     return (
@@ -8,5 +8,5 @@ export const AppThemeProvider = ({ children }: PropsWithChildren) => {
             <CssBaseline />
             {children}
             </ThemeProvider>
-    )
-}
+    );
+};

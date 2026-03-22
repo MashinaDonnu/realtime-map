@@ -1,13 +1,13 @@
-import { Box, Button, FormControl, FormHelperText, Input, InputLabel } from '@mui/material'
-import { observer } from 'mobx-react-lite'
-import { useStore } from '@/app/providers/store'
+import { Box, Button, FormControl, FormHelperText, Input, InputLabel } from '@mui/material';
+import { observer } from 'mobx-react-lite';
+import { useStore } from '@/app/providers/store';
 
 export const AuthForm = observer(() => {
   const {
       sessionStore
   } = useStore();
 
-    console.log(sessionStore)
+    console.log(sessionStore);
 
   return (
     <Box
@@ -38,5 +38,5 @@ export const AuthForm = observer(() => {
         Submit
       </Button>
     </Box>
-  )
-})
+  );
+});

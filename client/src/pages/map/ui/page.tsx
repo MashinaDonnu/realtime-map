@@ -1,6 +1,6 @@
-import { type FC, useEffect } from 'react'
-import { Box } from '@mui/material'
-import 'leaflet/dist/leaflet.css'
+import { type FC, useEffect } from 'react';
+import { Box } from '@mui/material';
+import 'leaflet/dist/leaflet.css';
 import {MapView} from "@/pages/map/ui/map.tsx";
 import {useStore} from "@/app/providers/store";
 import type {MapObjectModel} from "@/entities/map-object/model";
@@ -16,16 +16,16 @@ export const MapPage: FC = () => {
     };
 
     socketClient.connect();
-    socketClient.addMessageListener('data', handleData)
+    socketClient.addMessageListener('data', handleData);
 
     return () => {
-      socketClient.removeMessageListener('data', handleData)
-    }
+      socketClient.removeMessageListener('data', handleData);
+    };
   }, []);
 
   return (
     <Box sx={{ height: '100dvh', width: '100%' }}>
       <MapView />
     </Box>
-  )
-}
+  );
+};

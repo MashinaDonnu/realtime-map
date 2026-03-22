@@ -1,4 +1,4 @@
-import { alpha, createTheme } from '@mui/material/styles'
+import { alpha, createTheme } from '@mui/material/styles';
 
 export const appTheme = createTheme({
   palette: {
@@ -79,4 +79,4 @@ export const appTheme = createTheme({
       },
     },
   },
-})
+});

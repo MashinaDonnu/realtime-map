@@ -1,1 +1,1 @@
-export { Router } from './router-provider.tsx'
+export { Router } from './router-provider.tsx';
