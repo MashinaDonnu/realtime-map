@@ -34,10 +34,28 @@ const ProtectedRoute = observer(({ children }: PropsWithChildren) => {
   return children;
 });
 
+const GuestRoute = observer(({ children }: PropsWithChildren) => {
+  const { sessionStore } = useStore();
+
+  if (sessionStore.isLoading) {
+    return <FullPageLoader />;
+  }
+
+  if (sessionStore.isAuthorized) {
+    return <Navigate to={RoutePaths.MAP} replace />;
+  }
+
+  return children;
+});
+
 export const router = createBrowserRouter([
   {
     path: RoutePaths.AUTH,
-    element: <AuthPage />,
+    element: (
+      <GuestRoute>
+        <AuthPage />
+      </GuestRoute>
+    ),
   },
   {
     path: RoutePaths.MAP,
