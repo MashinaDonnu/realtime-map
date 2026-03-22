@@ -14,5 +14,10 @@
         width: 40px;
         height: 40px;
         transform-origin: center center;
+
+        &--inactive {
+            filter: grayscale(1) brightness(0.7);
+            opacity: 0.8;
+        }
     }
 }

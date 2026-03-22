@@ -22,7 +22,7 @@ export const MapView: React.FC = observer(() => {
                 mapObjectsStore.uniqueObjects.map((element) =>
                     <MapObject
                         key={element.object.id}
-                        object={element.object}
+                        object={element}
                     />
                 )
             }

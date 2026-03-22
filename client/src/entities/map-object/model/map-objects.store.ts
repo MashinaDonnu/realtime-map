@@ -35,11 +35,12 @@ export class MapObjectsStore {
 
     deactivateObjects(objectsIds: string[]): void {
         objectsIds.forEach((id) => {
-            if (this.uniqueObjectsMap.has(id)) {
+            const object = this.uniqueObjectsMap.get(id);
+            if (object) {
+                console.log('deactivate')
                 this.inactiveObjects.add(id);
-                this.uniqueObjectsMap.get(id)!.isActive = false;
+                this.uniqueObjectsMap.set(id, { ...object, isActive: false });
             }
-
         });
     }
 
