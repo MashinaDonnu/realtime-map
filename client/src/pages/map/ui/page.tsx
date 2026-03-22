@@ -5,11 +5,13 @@ import {MapView} from '@/pages/map/ui/map.tsx';
 import {useStore} from '@/app/providers/store';
 import type {MapObjectModel} from '@/entities/map-object/model';
 import socketClient from '@/shared/lib/socket-client.ts';
+import {useCheckObjects} from "@/pages/map/hooks/use-check-objects.ts";
 
 const SOCKET_EVENT = 'data';
 
 export const MapPage: FC = () => {
   const { mapObjectsStore } = useStore();
+  const { check } = useCheckObjects();
 
   useEffect(() => {
     const handleData = (objects: MapObjectModel[]) => {
@@ -18,6 +20,8 @@ export const MapPage: FC = () => {
 
     socketClient.connect();
     socketClient.addMessageListener(SOCKET_EVENT, handleData);
+
+    check();
 
     return () => socketClient.removeMessageListener(SOCKET_EVENT, handleData);
   }, []);

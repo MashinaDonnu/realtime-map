@@ -10,7 +10,7 @@ export const MapView: React.FC = observer(() => {
     return (
         <MapContainer
             center={[50.99, 37.7]}
-            zoom={7}
+            zoom={9}
             scrollWheelZoom={false}
             style={{ height: '100%', width: '100%' }}
         >

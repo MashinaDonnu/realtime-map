@@ -4,11 +4,12 @@ import type {MapObjectStored} from '@/entities/map-object/model/map-object-store
 
 export class MapObjectsStore {
     uniqueObjectsMap = new Map<string, MapObjectStored>();
-    // inactiveObjectsMap = new Map<string, MapObjectStored>();
+    inactiveObjects = new Set<string>();
 
     constructor() {
         makeObservable(this, {
             uniqueObjectsMap: observable,
+            inactiveObjects: observable,
             uniqueObjects: computed,
             updateObjects: action,
         });
@@ -21,16 +22,31 @@ export class MapObjectsStore {
     updateObjects(objects: MapObjectModel[]): void {
         const lastUpdated = new Date();
         objects.forEach((object) => {
-            this.uniqueObjectsMap.set(object.id, {
-                object,
-                lastUpdated
-            });
+            // TODO Shall we activate?
+            if (!this.inactiveObjects.has(object.id)) {
+                this.uniqueObjectsMap.set(object.id, {
+                    object,
+                    lastUpdated,
+                    isActive: true,
+                });
+            }
+        });
+    }
+
+    deactivateObjects(objectsIds: string[]): void {
+        objectsIds.forEach((id) => {
+            if (this.uniqueObjectsMap.has(id)) {
+                this.inactiveObjects.add(id);
+                this.uniqueObjectsMap.get(id)!.isActive = false;
+            }
+
         });
     }
 
     removeObjects(objectsIds: string[]): void {
         objectsIds.forEach((id) => {
             this.uniqueObjectsMap.delete(id);
+            this.inactiveObjects.delete(id);
         });
     }
 }

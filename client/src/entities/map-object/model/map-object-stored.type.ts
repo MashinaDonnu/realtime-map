@@ -3,4 +3,5 @@ import type {MapObjectModel} from '@/entities/map-object/model/map-object.type.t
 export interface MapObjectStored {
     object: MapObjectModel;
     lastUpdated: Date;
+    isActive: boolean;
 }
