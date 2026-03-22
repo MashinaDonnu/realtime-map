@@ -37,7 +37,6 @@ export class MapObjectsStore {
         objectsIds.forEach((id) => {
             const object = this.uniqueObjectsMap.get(id);
             if (object) {
-                console.log('deactivate')
                 this.inactiveObjects.add(id);
                 this.uniqueObjectsMap.set(id, { ...object, isActive: false });
             }

@@ -11,7 +11,7 @@ const SOCKET_EVENT = 'data';
 
 export const MapPage: FC = () => {
   const { mapObjectsStore } = useStore();
-  const { check } = useCheckObjects();
+  const { check, clearCheckInterval } = useCheckObjects();
 
   useEffect(() => {
     const handleData = (objects: MapObjectModel[]) => {
@@ -23,7 +23,10 @@ export const MapPage: FC = () => {
 
     check();
 
-    return () => socketClient.removeMessageListener(SOCKET_EVENT, handleData);
+    return () => {
+      socketClient.removeMessageListener(SOCKET_EVENT, handleData);
+      clearCheckInterval();
+    };
   }, []);
 
   return (

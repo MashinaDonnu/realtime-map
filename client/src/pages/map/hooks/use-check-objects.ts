@@ -1,14 +1,20 @@
 import {useStore} from '@/app/providers/store';
 import {env} from "@/shared/lib/utils/env-ultil.ts";
+import {useRef} from "react";
 
 const MAP_OBJECTS_DEACTIVATE_INTERVAL = env('MAP_OBJECTS_DEACTIVATE_INTERVAL_MS') ?? 10 * 1000;
 const MAP_OBJECTS_REMOVE_INTERVAL = env('MAP_OBJECTS_REMOVE_INTERVAL_MS') ?? 5 * 60 * 1000;
 
 export const useCheckObjects = () => {
+    const intervalIdRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const { mapObjectsStore } = useStore();
 
     const check = (ms: number = 1000) => {
-        setInterval(() => {
+        if (intervalIdRef.current) {
+            return;
+        }
+
+        intervalIdRef.current = setInterval(() => {
             const deactivatedObjectsIds: string[] = [];
             const removedObjectsIds: string[] = [];
 
@@ -30,5 +36,12 @@ export const useCheckObjects = () => {
         }, ms);
     };
 
-    return { check };
+    const clearCheckInterval = () => {
+        if (intervalIdRef.current) {
+            clearInterval(intervalIdRef.current);
+            intervalIdRef.current = null;
+        }
+    };
+
+    return { check, clearCheckInterval };
 };
