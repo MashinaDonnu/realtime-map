@@ -12,6 +12,8 @@ export class MapObjectsStore {
             inactiveObjects: observable,
             uniqueObjects: computed,
             updateObjects: action,
+            deactivateObjects: action,
+            removeObjects: action,
         });
     }
 

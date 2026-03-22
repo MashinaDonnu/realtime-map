@@ -1,11 +1,13 @@
 import * as React from 'react';
 import {MapContainer, TileLayer} from 'react-leaflet';
-import {MapObject} from '@/pages/map/ui/map-object/map-object.tsx';
 import {useStore} from '@/app/providers/store';
 import {observer} from 'mobx-react-lite';
+import {MapObjectCanvas} from "@/pages/map/ui/map-object-canvas.tsx";
+import L from "leaflet";
 
 export const MapView: React.FC = observer(() => {
     const { mapObjectsStore } = useStore();
+    const canvasRenderer = React.useMemo(() => L.canvas({ padding: 0.5 }), []);
 
     return (
         <MapContainer
@@ -20,9 +22,10 @@ export const MapView: React.FC = observer(() => {
             />
             {
                 mapObjectsStore.uniqueObjects.map((element) =>
-                    <MapObject
+                    <MapObjectCanvas
                         key={element.object.id}
                         object={element}
+                        renderer={canvasRenderer}
                     />
                 )
             }

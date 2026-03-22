@@ -23,7 +23,7 @@ const FullPageLoader = () => (
 const ProtectedRoute = observer(({ children }: PropsWithChildren) => {
   const { sessionStore } = useStore();
 
-  if (sessionStore.isLoading) {
+  if (!sessionStore.isSessionResolved || sessionStore.isLoading) {
     return <FullPageLoader />;
   }
 
@@ -37,12 +37,8 @@ const ProtectedRoute = observer(({ children }: PropsWithChildren) => {
 const GuestRoute = observer(({ children }: PropsWithChildren) => {
   const { sessionStore } = useStore();
 
-  if (sessionStore.isLoading) {
+  if (!sessionStore.isSessionResolved || sessionStore.isLoading) {
     return <FullPageLoader />;
-  }
-
-  if (sessionStore.isAuthorized) {
-    return <Navigate to={RoutePaths.MAP} replace />;
   }
 
   return children;

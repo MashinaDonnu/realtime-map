@@ -8,6 +8,7 @@ export class SessionStore {
     authKey: string | undefined = undefined;
     isAuthorized = false;
     isLoading = false;
+    isSessionResolved = false;
     error: string | null = null;
 
     constructor() {
@@ -15,6 +16,7 @@ export class SessionStore {
             authKey: observable,
             isAuthorized: observable,
             isLoading: observable,
+            isSessionResolved: observable,
             error: observable,
             hasAuthKey: computed,
             login: flow.bound,
@@ -56,6 +58,7 @@ export class SessionStore {
 
     *restoreSession() {
         this.isLoading = true;
+        this.isSessionResolved = false;
 
         try {
             const authKey = localStorageService.get<string>(LC_AUTH_KEY);
@@ -84,6 +87,7 @@ export class SessionStore {
 
         } finally {
             this.isLoading = false;
+            this.isSessionResolved = true;
         }
     }
 

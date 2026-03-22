@@ -7,16 +7,17 @@ import { Box, CircularProgress } from '@mui/material';
 import { useEffect } from 'react';
 import { useStore } from '@/app/providers/store';
 import { GlobalErrorHandler } from '@/app/providers/error/global-error-handler.tsx';
+import { observer } from 'mobx-react-lite';
 import { Router } from './providers/router';
 
-function App() {
+const App = observer(() => {
     const { sessionStore } = useStore();
 
     useEffect(() => {
         void sessionStore.restoreSession();
     }, [sessionStore]);
 
-    if (sessionStore.isLoading) {
+    if (!sessionStore.isSessionResolved) {
         return (
             <Box
                 sx={{
@@ -37,6 +38,6 @@ function App() {
             <Router />
         </>
     );
-}
+});
 
 export default App;
