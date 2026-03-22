@@ -1,5 +1,5 @@
-import {io, type Socket} from "socket.io-client";
-import {env} from "@/shared/lib/utils/env-ultil.ts";
+import {io, type Socket} from 'socket.io-client';
+import {env} from '@/shared/lib/utils/env-ultil.ts';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type SocketClientMessageCb<T = any> = (data: T) => void;

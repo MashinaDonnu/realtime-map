@@ -20,6 +20,7 @@ export default defineConfig([
       globals: globals.browser,
     },
     rules: {
+      quotes: ['error', 'single'],
       semi: ['error', 'always'],
     },
   },

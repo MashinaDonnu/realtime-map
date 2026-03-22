@@ -3,6 +3,7 @@ import express from 'express';
 import http from 'http';
 import { WsServer } from '@/ws-server';
 import { MapObjectsHandler } from '@/map-objects-handler';
+import authRoutes from "@/routes/auth-routes";
 
 dotenv.config();
 
@@ -10,6 +11,7 @@ const app = express();
 const port = Number(process.env.PORT || 3000);
 
 app.use(express.json());
+app.use('/', authRoutes)
 
 const server = http.createServer(app);
 

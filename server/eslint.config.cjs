@@ -16,6 +16,7 @@ module.exports = defineConfig([
       globals: globals.node,
     },
     rules: {
+      quotes: ['error', 'single'],
       semi: ['error', 'always'],
     },
   },

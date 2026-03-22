@@ -1,11 +1,12 @@
 import { type FC, useEffect } from 'react';
 import { Box } from '@mui/material';
 import 'leaflet/dist/leaflet.css';
-import {MapView} from "@/pages/map/ui/map.tsx";
-import {useStore} from "@/app/providers/store";
-import type {MapObjectModel} from "@/entities/map-object/model";
-import socketClient from "@/shared/lib/socket-client.ts";
+import {MapView} from '@/pages/map/ui/map.tsx';
+import {useStore} from '@/app/providers/store';
+import type {MapObjectModel} from '@/entities/map-object/model';
+import socketClient from '@/shared/lib/socket-client.ts';
 
+const SOCKET_EVENT = 'data';
 
 export const MapPage: FC = () => {
   const { mapObjectsStore } = useStore();
@@ -16,11 +17,9 @@ export const MapPage: FC = () => {
     };
 
     socketClient.connect();
-    socketClient.addMessageListener('data', handleData);
+    socketClient.addMessageListener(SOCKET_EVENT, handleData);
 
-    return () => {
-      socketClient.removeMessageListener('data', handleData);
-    };
+    return () => socketClient.removeMessageListener(SOCKET_EVENT, handleData);
   }, []);
 
   return (

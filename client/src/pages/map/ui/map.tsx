@@ -1,16 +1,16 @@
-import * as React from "react";
-import {MapContainer, TileLayer} from "react-leaflet";
-import {MapObject} from "@/pages/map/ui/map-object.tsx";
-import {useStore} from "@/app/providers/store";
-import {observer} from "mobx-react-lite";
+import * as React from 'react';
+import {MapContainer, TileLayer} from 'react-leaflet';
+import {MapObject} from '@/pages/map/ui/map-object/map-object.tsx';
+import {useStore} from '@/app/providers/store';
+import {observer} from 'mobx-react-lite';
 
 export const MapView: React.FC = observer(() => {
     const { mapObjectsStore } = useStore();
 
     return (
         <MapContainer
-            center={[48.69, 29.59]}
-            zoom={6}
+            center={[50.99, 37.7]}
+            zoom={7}
             scrollWheelZoom={false}
             style={{ height: '100%', width: '100%' }}
         >
