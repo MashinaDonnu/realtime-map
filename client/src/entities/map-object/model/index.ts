@@ -1,1 +1,2 @@
-export * from './map-object.type.ts';
+export * from './types';
+export * from './map-objects.store.ts';

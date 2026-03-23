@@ -1,7 +1,6 @@
 import {useStore} from '@/app/providers/store';
-import {env} from '@/shared/lib/utils/env-ultil.ts';
 import {useRef} from 'react';
-import {getUrlParam} from '@/shared/lib/utils/get-url-param.ts';
+import {env, getUrlParam} from '@/shared/lib';
 
 const MAP_OBJECTS_DEACTIVATE_INTERVAL = getUrlParam('deactivateInterval') ?? env('MAP_OBJECTS_DEACTIVATE_INTERVAL_MS') ?? 10 * 1000;
 const MAP_OBJECTS_REMOVE_INTERVAL = getUrlParam('removeInterval') ?? env('MAP_OBJECTS_REMOVE_INTERVAL_MS') ?? 5 * 60 * 1000;

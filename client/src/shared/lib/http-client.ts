@@ -1,4 +1,4 @@
-import {env} from '@/shared/lib/utils/env-ultil.ts';
+import {env} from './utils';
 
 export interface HttpClientRequestOptions extends Omit<RequestInit, 'body'> {
     body?: BodyInit | object | null;

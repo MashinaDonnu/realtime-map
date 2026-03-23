@@ -5,7 +5,7 @@
     "client"
   ],
   "scripts": {
-    "install:all": "npm install --workspace client && npm install --prefix server",
+    "install:all": "npm i && npm install --workspace client && npm install --prefix server",
     "dev": "npm run dev:all",
     "dev:all": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "build": "npm run build:all",

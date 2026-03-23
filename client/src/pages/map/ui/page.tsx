@@ -4,10 +4,8 @@ import 'leaflet/dist/leaflet.css';
 import {MapView} from '@/pages/map/ui/map.tsx';
 import {useStore} from '@/app/providers/store';
 import type {MapObjectModel} from '@/entities/map-object/model';
-import socketClient from '@/shared/lib/socket-client.ts';
 import {useCheckObjects} from '@/pages/map/hooks/use-check-objects.ts';
-import {throttle} from '@/shared/lib/utils/throttle.ts';
-import {env} from '@/shared/lib/utils/env-ultil.ts';
+import {env, socketClient, throttle} from '@/shared/lib';
 
 const SOCKET_EVENT = 'data';
 const THROTTLE_DELAY = env('SOCKET_THROTTLE_DELAY_MS') ?? 100;

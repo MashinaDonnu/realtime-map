@@ -1,6 +1,6 @@
-import type {MapObjectModel} from '@/entities/map-object/model/map-object.type.ts';
+import type {MapObjectModel} from './types/map-object.type.ts';
 import {action, computed, makeObservable, observable} from 'mobx';
-import type {MapObjectStored} from '@/entities/map-object/model/map-object-stored.type.ts';
+import type {MapObjectStored} from './types/map-object-stored.type.ts';
 
 export class MapObjectsStore {
     uniqueObjectsMap = new Map<string, MapObjectStored>();
@@ -53,6 +53,3 @@ export class MapObjectsStore {
         });
     }
 }
-
-
-export default new MapObjectsStore();

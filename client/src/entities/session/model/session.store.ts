@@ -1,7 +1,7 @@
 import { action, computed, flow, makeObservable, observable } from 'mobx';
 import { httpClient, localStorageService } from '@/shared/lib';
 import { LC_AUTH_KEY } from '@/shared/const.ts';
-import { HttpClientError } from '@/shared/lib/http-client.ts';
+import { HttpClientError } from '@/shared/lib';
 import type {AuthResponse} from '@/entities/session/model/auth-response.type.ts';
 
 export class SessionStore {

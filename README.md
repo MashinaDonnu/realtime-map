@@ -77,6 +77,10 @@ If authentication fails:
 
 - an error is shown in the form
 
+For local testing, use this API key to log in:
+
+`8a642ab6-8478-4604-8cf0-170ee3924e2d`
+
 ## Object Lifecycle
 
 Each tracked object is stored with a last update timestamp and active state.
