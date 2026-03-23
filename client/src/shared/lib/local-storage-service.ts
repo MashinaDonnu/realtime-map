@@ -12,7 +12,7 @@ class LocalStorageService {
         try {
             const value = localStorage.getItem(key);
             if (!value) {
-                return null
+                return null;
             }
             return JSON.parse(value) as T;
         } catch (error) {
@@ -33,7 +33,7 @@ class LocalStorageService {
         try {
             localStorage.clear();
         } catch (error) {
-            console.error("localStorage clear error", error);
+            console.error('localStorage clear error', error);
         }
     }
 

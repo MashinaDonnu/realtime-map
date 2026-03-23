@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type {LatLngExpression, Renderer} from 'leaflet';
 import {Polygon, Popup} from 'react-leaflet';
-import type {MapObjectStored} from "@/entities/map-object/model/map-object-stored.type.ts";
+import type {MapObjectStored} from '@/entities/map-object/model/map-object-stored.type.ts';
 
 export interface MapObjectProps {
     object: MapObjectStored;

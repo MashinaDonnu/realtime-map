@@ -17,13 +17,13 @@ export const AuthForm = observer(() => {
   const onChange = (e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
       sessionStore.clearError();
       setAuthKey(e.target.value);
-  }
+  };
 
   const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Enter') {
           auth();
       }
-  }
+  };
 
   return (
     <Box

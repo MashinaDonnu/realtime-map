@@ -9,4 +9,4 @@ export const throttle = <T extends (...args: any[]) => void>(fn: T, delay: numbe
             fn(...args);
         }
     };
-}
+};

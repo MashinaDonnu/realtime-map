@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import { divIcon } from 'leaflet';
 import './map-object.scss';
-import type {MapObjectStored} from "@/entities/map-object/model/map-object-stored.type.ts";
+import type {MapObjectStored} from '@/entities/map-object/model/map-object-stored.type.ts';
 
 export interface MapObjectProps {
     object: MapObjectStored;
