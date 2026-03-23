@@ -20,6 +20,10 @@ export const useCheckObjects = () => {
             const removedObjectsIds: string[] = [];
 
             for (const object of mapObjectsStore.uniqueObjects) {
+                if (!object.isActive) {
+                    continue;
+                }
+
                 if (Date.now() - object.lastUpdated.getTime() >= MAP_OBJECTS_DEACTIVATE_INTERVAL) {
                     deactivatedObjectsIds.push(object.object.id);
                 }
