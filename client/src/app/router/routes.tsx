@@ -41,6 +41,10 @@ const GuestRoute = observer(({ children }: PropsWithChildren) => {
     return <FullPageLoader />;
   }
 
+  if (sessionStore.isAuthorized) {
+    return <Navigate to={RoutePaths.MAP} replace />;
+  }
+
   return children;
 });
 

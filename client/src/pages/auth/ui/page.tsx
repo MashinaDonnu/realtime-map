@@ -9,6 +9,7 @@ export const AuthPage: FC = () => {
         height: '100%',
         display: 'flex',
         justifyContent: 'center',
+        padding: '1rem'
       }}
     >
       <AuthForm />
