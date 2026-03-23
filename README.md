@@ -1,6 +1,6 @@
 # Realtime Map
 
-Small test project for displaying moving objects on a Leaflet map in real time.
+Project for displaying moving objects on a Leaflet map in real time.
 
 Stack:
 
