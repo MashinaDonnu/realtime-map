@@ -1,243 +1,117 @@
 # Realtime Map
 
-A frontend application for tracking moving objects on a Leaflet map in real time.
+Small test project for displaying moving objects on a Leaflet map in real time.
 
-The project includes:
+Stack:
 
-- a React + TypeScript client
-- a mock Express + Socket.IO server
-- playback data loaded from JSON
-- key-based login flow on the frontend
-- object lifecycle handling for active, lost, and removed objects
-
-## Tech Stack
-
-- TypeScript
 - React
+- TypeScript
 - MobX
 - Material UI
-- Leaflet / React Leaflet
-- Socket.IO
+- Leaflet
 - Express
+- Socket.IO
 
-## Features
+Project structure:
 
-- Displays real-time objects on a map
-- Each object has:
-  - a unique identifier
-  - coordinates
-  - movement direction
-- Supports large numbers of objects on screen
-- Uses canvas rendering in Leaflet for better map performance
-- Marks objects as inactive when updates stop arriving
-- Removes inactive objects after a configured timeout
-- Uses a simple key-based authentication form before opening the map page
-- Streams mock playback data from a local Socket.IO server
+- `client` — frontend
+- `server` — mock backend
+- `server/data/map-objects.json` — playback data
 
-## Project Structure
+## Run locally
 
-```text
-client/   React application
-server/   Mock API + Socket.IO server
-server/data/map-objects.json   Playback dataset
+Install dependencies from the project root:
+
+```bash
+npm run install:all
 ```
 
-## How It Works
+Start both parts:
 
-### Client
+```bash
+npm run dev
+```
 
-The client:
+Or separately:
 
-- authenticates the user by sending a key to `POST /auth`
-- opens a Socket.IO connection to receive object updates
-- stores objects in a MobX store
-- renders objects on a Leaflet map
-- throttles incoming updates before writing them into the store
-- periodically checks for stale objects and changes their status
+```bash
+cd server
+npm run dev
+```
 
-### Server
+```bash
+cd client
+npm run dev
+```
 
-The server:
+Default local URLs:
 
-- exposes `POST /auth`
-- validates the provided key against `AUTH_KEY`
-- loads playback data from `server/data/map-objects.json`
-- emits object chunks over Socket.IO using the `data` event
+- frontend: `http://localhost:5173`
+- backend: `http://localhost:3000`
 
-## Authentication
+## Login
 
-The UI is protected by a login form. The entered key is validated through the mock backend.
-
-If authentication succeeds:
-
-- the key is stored in local storage
-- the user is redirected to the map page
-
-If authentication fails:
-
-- an error is shown in the form
-
-For local testing, use this API key to log in:
+API key for local login:
 
 `8a642ab6-8478-4604-8cf0-170ee3924e2d`
 
-## Object Lifecycle
+## Useful query params
 
-Each tracked object is stored with a last update timestamp and active state.
+To test deactivation/removal without waiting 5 minutes, you can override intervals through URL params:
 
-Current behavior:
+```text
+/map?deactivateInterval=2000&removeInterval=4000
+```
 
-- active: the server is still sending updates
-- lost/inactive: no updates were received for the configured deactivate interval
-- removed: an inactive object is deleted after the configured remove interval
+Local example:
 
-## Runtime Configuration
+```text
+http://localhost:5173/map?deactivateInterval=2000&removeInterval=4000
+```
 
-### Client `.env`
+## Build
 
-`client/.env`
+Build everything from the root:
+
+```bash
+npm run build
+```
+
+Or separately:
+
+```bash
+cd client
+npm run build
+```
+
+```bash
+cd server
+npm run build
+```
+
+Build output:
+
+- `client/dist`
+- `server/dist`
+
+## Env
+
+Frontend uses `client/.env`, backend uses `server/.env`.
+
+Current local frontend config:
 
 ```env
 VITE_API_URL=http://localhost:3000
 VITE_SOCKET_URI=http://localhost:3000
 VITE_MAP_OBJECTS_DEACTIVATE_INTERVAL_MS=10000
-VITE_MAP_OBJECTS_REMOVE_INTERVAL_MS=50000
+VITE_MAP_OBJECTS_REMOVE_INTERVAL_MS=300000
 VITE_SOCKET_THROTTLE_DELAY_MS=100
 ```
 
-### Server `.env`
-
-`server/.env`
+Current server config:
 
 ```env
 PORT=3000
 AUTH_KEY=8a642ab6-8478-4604-8cf0-170ee3924e2d
 PLAYBACK_FILE=map-objects.json
 ```
-
-### URL Query Params
-
-The client currently supports overriding object lifecycle timings through URL query params:
-
-- `deactivateInterval`
-- `removeInterval`
-
-Example:
-
-```text
-/map?deactivateInterval=15000&removeInterval=300000
-```
-
-## Installation
-
-Install all required dependencies from the repository root:
-
-```bash
-npm run install:all
-```
-
-## Running the Project
-
-### 1. Start the mock server
-
-```bash
-cd server
-npm run dev
-```
-
-The server starts on `http://localhost:3000` by default.
-
-### 2. Start the client
-
-```bash
-cd client
-npm run dev
-```
-
-The Vite dev server will print the local frontend URL in the terminal.
-
-## Build
-
-### Client
-
-```bash
-cd client
-npm run build
-```
-
-Output:
-
-- `client/dist`
-
-### Server
-
-```bash
-cd server
-npm run build
-```
-
-Output:
-
-- `server/dist`
-
-## Notes About Node.js
-
-The client uses Vite 8, which requires a modern Node.js version.
-
-Use Node.js:
-
-- `20.19+`, or
-- `22.12+`
-
-## Main Scripts
-
-### Root
-
-The root `package.json` currently contains:
-
-```bash
-npm run install:all
-npm run dev
-npm run build
-npm run lint
-```
-
-### Server
-
-```bash
-cd server
-npm run dev
-npm run build
-npm run start
-```
-
-### Client
-
-```bash
-cd client
-npm run dev
-npm run build
-npm run preview
-```
-
-## Mock Data
-
-Playback data is stored in:
-
-- `server/data/map-objects.json`
-
-The mock server reads this file and emits chunks of objects over Socket.IO on a timer.
-
-## Deliverables
-
-This repository contains the parts typically expected from the test task:
-
-- source code
-- frontend build output
-- mock server
-
-If needed, the project can be extended with:
-
-- a root-level setup guide
-- `.env.example` files
-- a production deployment guide
