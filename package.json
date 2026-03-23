@@ -5,6 +5,7 @@
     "client"
   ],
   "scripts": {
+    "install:all": "npm install --workspace client && npm install --prefix server",
     "dev": "npm run dev --workspace client",
     "build": "npm run build --workspace client",
     "lint": "npm run lint --workspace client",
