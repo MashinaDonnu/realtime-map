@@ -6,13 +6,23 @@
   ],
   "scripts": {
     "install:all": "npm install --workspace client && npm install --prefix server",
-    "dev": "npm run dev --workspace client",
-    "build": "npm run build --workspace client",
-    "lint": "npm run lint --workspace client",
+    "dev": "npm run dev:all",
+    "dev:all": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm run build:all",
+    "build:all": "npm run build:client && npm run build:server",
+    "lint": "npm run lint:all",
+    "lint:all": "npm run lint:client && npm run lint:server",
     "preview": "npm run preview --workspace client",
+    "dev:server": "npm run dev --prefix server",
+    "build:server": "npm run build --prefix server",
+    "lint:server": "npm run lint --prefix server",
+    "start:server": "npm run start --prefix server",
     "dev:client": "npm run dev --workspace client",
     "build:client": "npm run build --workspace client",
     "lint:client": "npm run lint --workspace client",
     "preview:client": "npm run preview --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }
