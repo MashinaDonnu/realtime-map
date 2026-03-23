@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import {responseBuilder} from "@/common/utils/response-builder";
+import {responseBuilder} from '@/common/utils/response-builder';
 
 export const authController = (req: Request, res: Response) => {
     const authKey = req.body.key;
@@ -9,4 +9,4 @@ export const authController = (req: Request, res: Response) => {
     }
 
     return res.status(200).json(responseBuilder.success({ login: true }));
-}
+};

@@ -1,9 +1,9 @@
 import { WsHandler } from '@/common/types/ws-handler.type';
 import { WsServerAgent } from '@/ws-server';
-import * as fs from "node:fs";
-import * as path from "node:path";
-import {MapObject} from "@/common/types/map-object.type";
-import * as process from "node:process";
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import {MapObject} from '@/common/types/map-object.type';
+import * as process from 'node:process';
 
 export class MapObjectsHandler implements WsHandler {
   chunkIndex = 0;

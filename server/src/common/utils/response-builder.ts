@@ -1,4 +1,4 @@
-import {EndpointResponse} from "@/common/types/endpoint-response.type";
+import {EndpointResponse} from '@/common/types/endpoint-response.type';
 
 export const responseBuilder = {
     success(payload: unknown): EndpointResponse {
@@ -6,7 +6,7 @@ export const responseBuilder = {
             success: true,
             data: payload,
             error: null
-        }
+        };
     },
 
     error(message: string): EndpointResponse {
@@ -14,6 +14,6 @@ export const responseBuilder = {
             success: false,
             data: null,
             error: { message }
-        }
+        };
     }
-}
+};

@@ -3,7 +3,7 @@ import express from 'express';
 import http from 'http';
 import { WsServer } from '@/ws-server';
 import { MapObjectsHandler } from '@/map-objects-handler';
-import authRoutes from "@/routes/auth-routes";
+import authRoutes from '@/routes/auth-routes';
 import cors from 'cors';
 
 dotenv.config();
